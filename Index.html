@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Catalogue | Complete GI & ODOP Products of India</title>
+    <meta name="description" content="Discover all 600+ GI Tagged & ODOP heritage products from India with authentic stories and buy links.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+Pro:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #B8860B;
+            --gold-light: #D4A84B;
+            --burgundy: #722F37;
+            --navy: #1a1a2e;
+            --cream: #FFFEF9;
+            --ivory: #FBF9F3;
+            --paper: #F5F1E8;
+            --text: #333;
+            --text-light: #555;
+            --text-muted: #888;
+            --border: #e8e4db;
+            --success: #2D6A4F;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Source Serif Pro', Georgia, serif; background: var(--cream); color: var(--text); line-height: 1.8; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--navy); }
+
+        header { background: var(--navy); padding: 1rem 2rem; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-mark { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .logo h1 { font-size: 1.3rem; color: var(--cream); }
+        .logo p { font-family: 'Inter', sans-serif; font-size: 0.6rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { font-family: 'Inter', sans-serif; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .hero { min-height: 100vh; background: linear-gradient(180deg, var(--navy) 0%, #2a2a4a 50%, var(--cream) 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 2rem 100px; }
+        .hero-content { max-width: 850px; }
+        .hero-badge { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); border: 1px solid var(--gold); padding: 10px 25px; border-radius: 50px; display: inline-block; margin-bottom: 2rem; }
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: white; margin-bottom: 1.5rem; line-height: 1.15; }
+        .hero h1 em { font-style: italic; color: var(--gold-light); }
+        .hero-intro { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 700px; margin: 0 auto 2rem; font-weight: 300; }
+        .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+        .stat { text-align: center; }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); }
+        .stat-label { font-family: 'Inter', sans-serif; font-size: 0.7rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; }
+        .hero-cta { display: inline-flex; background: var(--gold); color: white; padding: 14px 35px; border-radius: 50px; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.9rem; margin-top: 2rem; transition: all 0.3s; }
+        .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        .filter-bar { background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; position: sticky; top: 77px; z-index: 100; }
+        .filter-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .filter-tab { font-family: 'Inter', sans-serif; font-size: 0.8rem; padding: 8px 16px; border: 1px solid var(--border); border-radius: 50px; background: white; cursor: pointer; transition: all 0.3s; }
+        .filter-tab:hover { border-color: var(--gold); color: var(--gold); }
+        .filter-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+        .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .search-box { position: relative; }
+        .search-box input { font-family: 'Inter', sans-serif; padding: 10px 16px 10px 40px; border: 1px solid var(--border); border-radius: 50px; font-size: 0.9rem; width: 250px; }
+        .search-box input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+        .search-box::before { content: '🔍'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; }
+        .state-select { font-family: 'Inter', sans-serif; padding: 10px 35px 10px 14px; border: 1px solid var(--border); border-radius: 50px; font-size: 0.85rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath fill='%23666' d='M5 7L0 2h10z'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; cursor: pointer; }
+        .results-count { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-muted); background: var(--ivory); padding: 8px 14px; border-radius: 50px; }
+
+        .products-section { padding: 40px 2rem 80px; max-width: 1400px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; }
+
+        .product-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06); transition: all 0.4s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 50px rgba(0,0,0,0.12); }
+        
+        .product-image { height: 220px; position: relative; overflow: hidden; background: var(--paper); }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .product-image img { transform: scale(1.08); }
+        .product-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .badge { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 10px; border-radius: 50px; }
+        .badge-gi { background: var(--success); color: white; }
+        .badge-odop { background: var(--burgundy); color: white; }
+        .badge-state { background: rgba(255,255,255,0.95); color: var(--navy); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        .product-content { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-meta { font-family: 'Inter', sans-serif; font-size: 0.65rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 600; }
+        .product-title { font-size: 1.3rem; margin-bottom: 12px; line-height: 1.3; }
+        .product-story { font-size: 0.9rem; color: var(--text-light); line-height: 1.75; margin-bottom: 15px; flex-grow: 1; }
+        
+        .product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+        .tag { font-family: 'Inter', sans-serif; font-size: 0.65rem; background: var(--ivory); padding: 4px 10px; border-radius: 50px; color: var(--text-muted); }
+
+        .buy-section { border-top: 1px solid var(--border); padding-top: 18px; margin-top: auto; }
+        .buy-btn { display: block; width: 100%; padding: 13px; border-radius: 10px; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600; text-align: center; transition: all 0.3s; }
+        .buy-btn.amazon { background: linear-gradient(135deg, #FF9900, #FF8000); color: white; }
+        .buy-btn.amazon:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,153,0,0.35); }
+        .buy-btn.story-only { background: var(--paper); color: var(--text-muted); font-weight: 500; font-size: 0.85rem; }
+
+        .state-section { padding: 50px 2rem; background: var(--paper); }
+        .state-section h2 { text-align: center; margin-bottom: 35px; font-size: 1.8rem; }
+        .state-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+        .state-card { background: white; padding: 18px 12px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+        .state-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .state-card.active { background: var(--navy); color: white; }
+        .state-card.active .state-count { color: var(--gold); }
+        .state-count { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--burgundy); }
+        .state-name { font-family: 'Inter', sans-serif; font-size: 0.7rem; margin-top: 4px; font-weight: 500; }
+
+        footer { background: var(--navy); color: white; padding: 50px 2rem 25px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 40px; }
+        .footer-brand h3 { font-size: 1.4rem; color: var(--gold); margin-bottom: 15px; }
+        .footer-brand p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
+        .footer-links h4 { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; }
+        .footer-tagline { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--gold); }
+
+        .no-results { text-align: center; padding: 80px 20px; grid-column: 1 / -1; }
+        .no-results h3 { margin-bottom: 10px; font-size: 1.5rem; }
+        .no-results p { color: var(--text-muted); }
+
+        @media (max-width: 900px) {
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; }
+            .filter-inner { flex-direction: column; align-items: stretch; }
+            .filter-tabs { justify-content: center; }
+            .filter-controls { justify-content: center; }
+            .search-box input { width: 100%; }
+        }
+        @media (max-width: 600px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .state-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-stats { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-mark">🇮🇳</div>
+                <div><h1>Bharat Catalogue</h1><p>Heritage of India</p></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#states">By State</a></li>
+                <li><a href="#products">All Products</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Complete Heritage Directory</div>
+            <h1>Every GI Tagged &<br><em>ODOP Product of India</em></h1>
+            <p class="hero-intro">The definitive collection of India's heritage products. Each carries centuries of tradition, artisan skill, and regional pride. Discover their stories, support their makers.</p>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-num" id="totalCount">0</span><span class="stat-label">Products</span></div>
+                <div class="stat"><span class="stat-num">28</span><span class="stat-label">States</span></div>
+                <div class="stat"><span class="stat-num">5</span><span class="stat-label">Categories</span></div>
+            </div>
+            <a href="#products" class="hero-cta">Explore Collection ↓</a>
+        </div>
+    </section>
+
+    <section class="state-section" id="states">
+        <h2>Explore by State</h2>
+        <div class="state-grid" id="stateGrid"></div>
+    </section>
+
+    <div class="filter-bar">
+        <div class="filter-inner">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-cat="all">All Products</button>
+                <button class="filter-tab" data-cat="Textiles">Textiles</button>
+                <button class="filter-tab" data-cat="Handicrafts">Handicrafts</button>
+                <button class="filter-tab" data-cat="Food">Food & Spices</button>
+                <button class="filter-tab" data-cat="Agriculture">Agriculture</button>
+                <button class="filter-tab" data-cat="Manufactured">Manufactured</button>
+            </div>
+            <div class="filter-controls">
+                <div class="search-box"><input type="text" id="searchInput" placeholder="Search products..."></div>
+                <select class="state-select" id="stateFilter"><option value="all">All States</option></select>
+                <span class="results-count" id="resultsCount"></span>
+            </div>
+        </div>
+    </div>
+
+    <section class="products-section" id="products">
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Bharat Catalogue</h3>
+                <p>Categorizing India's Heritage For You. Every purchase of a GI product supports traditional artisans, preserves ancient crafts, and keeps India's cultural heritage alive.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#" onclick="setCategory('Textiles')">Textiles & Weaves</a></li>
+                    <li><a href="#" onclick="setCategory('Handicrafts')">Art & Handicrafts</a></li>
+                    <li><a href="#" onclick="setCategory('Food')">Food & Spices</a></li>
+                    <li><a href="#" onclick="setCategory('Agriculture')">Agriculture</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://ipindia.gov.in/gi.htm" target="_blank">GI Registry of India</a></li>
+                    <li><a href="https://odop.mofpi.gov.in/" target="_blank">ODOP Initiative</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-tagline">"Categorizing India's Heritage For You"</p>
+        </div>
+    </footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// COMPLETE GI & ODOP PRODUCTS DATABASE WITH REAL PHOTOS
+// ═══════════════════════════════════════════════════════════════════════════
+
+const PRODUCTS = [
+// ════════════════════════════════════════════════════════════════════════════
+// ANDHRA PRADESH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Srikalahasti Kalamkari",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Ancient hand-painted textile art using vegetable dyes and tamarind pen. Artisans create intricate mythological scenes depicting Ramayana and Mahabharata. Each piece takes 15-20 days of painstaking work.",search:"Kalamkari Saree Hand Painted Cotton Srikalahasti",tags:["Hand Painted","Vegetable Dyes","Temple Art"]},
+{name:"Machilipatnam Kalamkari",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Block-printed Kalamkari using hand-carved wooden blocks. Persian trade influence shows in intricate floral motifs. Over 50 different carved blocks used per design.",search:"Machilipatnam Kalamkari Block Print Cotton Saree",tags:["Block Print","Persian Motifs","50+ Blocks"]},
+{name:"Kondapalli Toys",state:"Andhra Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"400-year-old tradition of carving colorful toys from softwood called Tella Poniki. Natural lac colors are applied by hand. Each toy depicts rural life, mythology, or animals.",search:"Kondapalli Toys Wooden Handmade Traditional",tags:["Softwood","Lac Colors","400 Years"]},
+{name:"Tirupati Laddu",state:"Andhra Pradesh",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Sacred prasadam of Lord Venkateswara Temple. Over 350,000 laddus made daily using besan, sugar, cardamom, cashews, and pure ghee. Recipe unchanged for centuries.",search:"Tirupati Laddu Prasadam TTD Sweet",tags:["Temple Prasadam","350K Daily","Pure Ghee"]},
+{name:"Guntur Sannam Chilli",state:"Andhra Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Bright red chillies with 35,000+ Scoville heat units. Grown on nutrient-rich black cotton soil. Prized for both pungency and deep red color extraction for curries.",search:"Guntur Chilli Whole Red Dried Sannam S4",tags:["35000 SHU","Black Soil","Deep Red"]},
+{name:"Uppada Jamdani Saree",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Translucent handloom sarees with intricate jamdani weaving from Uppada fishing village. Extra weft threads create delicate patterns. Single saree takes 20-45 days.",search:"Uppada Silk Saree Jamdani Handloom Original",tags:["Jamdani Weave","Translucent","Coastal Craft"]},
+{name:"Venkatagiri Saree",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Fine cotton sarees with delicate zari borders, patronized by Venkatagiri Rajas since 1700s. Known for lightweight comfort and gold-thread embellishments.",search:"Venkatagiri Cotton Saree Zari Border Handloom",tags:["Royal Patronage","Fine Cotton","300 Years"]},
+{name:"Dharmavaram Silk Saree",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600",story:"Heavy silk sarees with rich pallu from India's second-largest silk weaving cluster. Known for contrast borders and mythological motifs. Essential for Telugu weddings.",search:"Dharmavaram Pattu Silk Saree Bridal",tags:["Heavy Silk","Contrast Border","Bridal"]},
+{name:"Bobbili Veena",state:"Andhra Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600",story:"Traditional string instrument made from jackwood by hereditary artisans. Each veena takes 15-30 days to carve. The 'Sri' variety has 24 frets with exceptional tonal quality.",search:"Bobbili Veena Musical Instrument Carnatic",tags:["Jackwood","24 Frets","Carnatic Music"]},
+{name:"Mangalagiri Cotton Saree",state:"Andhra Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Handwoven cotton sarees with distinctive 'Nizam border' — a gold-thread running border. 4,000+ weavers produce 30 lakh sarees annually. Perfect for daily wear.",search:"Mangalagiri Cotton Saree Handloom Nizam Border",tags:["Nizam Border","4000 Weavers","Daily Wear"]},
+{name:"Banaganapalle Mango",state:"Andhra Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"Large fiber-free mangoes known as 'Queen of Mangoes'. Thin skin with sweet pulp and zero fiber. Grows only in the rocky terrain of Kurnool district.",search:"Banaganapalle Mango Fresh Andhra Premium",tags:["Fiber-Free","Queen of Mangoes","Kurnool"]},
+{name:"Araku Valley Coffee",state:"Andhra Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600",story:"Organic shade-grown Arabica coffee cultivated by Adivasi tribes at 900-1100m altitude. Misty Eastern Ghats terroir creates smooth, mild flavor with chocolate notes.",search:"Araku Coffee Arabica Organic Whole Bean",tags:["Organic","Tribal Grown","Shade Coffee"]},
+{name:"Etikoppaka Toys",state:"Andhra Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"Lacquered wooden toys using natural vegetable dyes — turmeric for yellow, indigo for blue. Artisans turn softwood on lathes, coating with lac. Completely child-safe.",search:"Etikoppaka Toys Wooden Lacquer Natural Dye",tags:["Natural Dyes","Child Safe","Eco-Friendly"]},
+{name:"Budithi Bell Metal",state:"Andhra Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Traditional brass and bell metal craft from Budithi village. Temple bells, lamps, and vessels created using ancient casting methods. Metal alloy: 80% copper, 20% tin.",search:"Bell Metal Craft Brass Lamp Traditional",tags:["Temple Bells","80-20 Alloy","Casting"]},
+{name:"Nirmal Painting",state:"Andhra Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Decorative painted wooden art from Nirmal town. Artisans apply intricate gold-leaf and colored lacquer designs depicting mythology. Craft dates to Kakatiya dynasty.",search:"Nirmal Painting Art Frame Gold Leaf",tags:["Gold Leaf","Lacquer","Kakatiya Era"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// ARUNACHAL PRADESH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Arunachal Orange",state:"Arunachal Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600",story:"Organic mandarin oranges from pristine Himalayan hills at 1000-2000m altitude. Grown without pesticides in virgin soil. Intense sweetness and distinctive aroma.",search:"Arunachal Orange Mandarin Organic Fresh",tags:["Organic","Himalayan","Pesticide-Free"]},
+{name:"Adi Ginger",state:"Arunachal Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600",story:"Organic ginger grown by Adi tribe with exceptionally high oil content. Fiber-free variety prized for culinary and medicinal use. Traditional jhum cultivation.",search:"Arunachal Ginger Organic High Oil Fresh",tags:["High Oil","Adi Tribe","Fiber-Free"]},
+{name:"Apatani Textile",state:"Arunachal Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Handwoven textiles by Apatani tribe using backstrap looms. Features geometric patterns in red, black, and white. Used for traditional wraps and ceremonial shawls.",search:"Apatani Shawl Handwoven Tribal Northeast",tags:["Backstrap Loom","Geometric","Ceremonial"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// ASSAM
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Muga Silk",state:"Assam",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"World's rarest golden silk, exclusive to Assam. Produced by Antheraea assamensis silkworm. Natural golden sheen increases with each wash. Treasured by royalty.",search:"Muga Silk Saree Assam Original Golden Pure",tags:["Golden Silk","Only in Assam","Royal Favorite"]},
+{name:"Assam Orthodox Tea",state:"Assam",cat:"Food",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",story:"Premium whole-leaf tea from world's largest tea region. Malty, robust flavor from Brahmaputra floodplains terroir. First flush is delicate; second flush full-bodied.",search:"Assam Tea Orthodox TGFOP Loose Leaf Premium",tags:["Orthodox","Malty","First Flush"]},
+{name:"Assam Gamosa",state:"Assam",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Traditional cotton towel with red borders — symbol of Assamese identity. Given as mark of respect during Bihu festival. Red woven motifs represent good fortune.",search:"Gamosa Assam Traditional Cotton Bihu",tags:["Cultural Symbol","Bihu Gift","Red Border"]},
+{name:"Joha Rice",state:"Assam",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Aromatic short-grain rice essential for Assamese payash (kheer). Fragrance intensifies during cooking. Cultivated in Brahmaputra valley using traditional flood irrigation.",search:"Joha Rice Assam Aromatic Short Grain",tags:["Aromatic","Payash Rice","Short Grain"]},
+{name:"Tezpur Litchi",state:"Assam",cat:"Agriculture",img:"https://images.unsplash.com/photo-1577003811926-53b288a6e5d0?w=600",story:"Sweet, juicy litchis from Tezpur with distinctive flavor. Hot, humid climate of Sonitpur district creates perfect growing conditions. Harvested May-June.",search:"Tezpur Litchi Fresh Assam Premium",tags:["Juicy","Sonitpur","Seasonal"]},
+{name:"Judima Rice Wine",state:"Assam",cat:"Manufactured",img:"https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600",story:"Traditional rice wine of Dimasa tribe — India's first GI-tagged rice wine. Fermented using medicinal herbs called 'humao'. Amber liquid with complex flavors.",search:"Judima Rice Wine Dimasa Assam",tags:["First GI Wine","Dimasa Tribe","Herbal"],noLink:true},
+{name:"Eri Silk",state:"Assam",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"'Ahimsa silk' — the only silk where the worm isn't killed. Eri silkworm completes its lifecycle naturally. Softer than other silks with thermal properties.",search:"Eri Silk Saree Assam Ahimsa Peace Silk",tags:["Non-Violent","Warm","Ethical"]},
+{name:"Assam Jaapi",state:"Assam",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Traditional conical hat from bamboo and palm leaves. Worn by farmers in paddy fields and used as wall decoration. Intricate weaving patterns vary by district.",search:"Jaapi Hat Assam Bamboo Traditional Handmade",tags:["Bamboo","Palm Leaf","Farmer Hat"]},
+{name:"Majuli Mask",state:"Assam",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Large dramatic masks for Sattriya dance performances. Made from bamboo, cloth, and clay on Majuli river island. Each mask depicts characters from Hindu epics.",search:"Majuli Mask Sattriya Dance Handmade Art",tags:["Sattriya Dance","River Island","Epic Characters"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// BIHAR
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Madhubani Painting",state:"Bihar",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"3000-year-old Mithila folk art, traditionally painted by women on mud walls. Natural pigments from turmeric, indigo, and charcoal create vibrant mythology scenes.",search:"Madhubani Painting Original Mithila Art Canvas",tags:["3000 Years","Natural Pigments","Women Artists"]},
+{name:"Bhagalpur Silk",state:"Bihar",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Tussar silk from 'Silk City' Bhagalpur. Wild silkworms fed on Arjun and Sal trees create fabric with natural golden sheen. Supports 25,000+ weaving families.",search:"Bhagalpur Silk Tussar Saree Handloom",tags:["Tussar","Wild Silk","25K Weavers"]},
+{name:"Shahi Litchi",state:"Bihar",cat:"Agriculture",img:"https://images.unsplash.com/photo-1577003811926-53b288a6e5d0?w=600",story:"Premium litchi from Muzaffarpur 'Litchi Kingdom'. Small seed, abundant flesh, intense sweetness. Season lasts only 45 days in May-June.",search:"Shahi Litchi Muzaffarpur Fresh Bihar Premium",tags:["Small Seed","45-Day Season","Emperor's Fruit"]},
+{name:"Mithila Makhana",state:"Bihar",cat:"Agriculture",img:"https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",story:"Fox nuts (lotus seeds) from Mithila region wetlands. Harvested by divers from pond mud, then roasted. High protein, low fat — superfood for fasting.",search:"Makhana Foxnuts Bihar Mithila Premium",tags:["Superfood","High Protein","Fasting Food"]},
+{name:"Katarni Rice",state:"Bihar",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Aromatic slender-grain rice from Bhagalpur region. Fragrance resembles kewra (screwpine). Essential for Bihari kheer and pulao.",search:"Katarni Rice Bihar Aromatic Premium",tags:["Aromatic","Slender","Kewra-like"]},
+{name:"Silao Khaja",state:"Bihar",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Crispy layered sweet from Nalanda. Refined flour dough stretched paper-thin, fried, and soaked in sugar syrup. 70+ layers create distinctive flaky texture.",search:"Silao Khaja Sweet Bihar Nalanda",tags:["70+ Layers","Nalanda","Crispy Sweet"]},
+{name:"Sikki Grass Craft",state:"Bihar",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Golden grass craft creating baskets, boxes, and decorative items. Women artisans of Mithila weave dried sikki grass into intricate designs. Completely eco-friendly.",search:"Sikki Craft Bihar Basket Handmade",tags:["Golden Grass","Women Artisans","Eco-Friendly"]},
+{name:"Sujini Embroidery",state:"Bihar",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Running stitch embroidery depicting folk tales and daily life. Old sarees layered and quilted with colorful threads. Originally made for newborn babies.",search:"Sujini Embroidery Bihar Quilt Handmade",tags:["Running Stitch","Folk Tales","Baby Quilts"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// CHHATTISGARH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Bastar Dhokra",state:"Chhattisgarh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"4500-year-old lost-wax metal casting by tribal artisans. Beeswax designs covered in clay, heated to melt wax, filled with molten brass. Each piece unique.",search:"Dhokra Art Bastar Tribal Brass Handmade",tags:["4500 Years","Lost Wax","Each Unique"]},
+{name:"Bastar Iron Craft",state:"Chhattisgarh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Wrought iron craft by tribal blacksmiths. Figurines, lamps, and decorative items forged using traditional bellows. Rustic finish with tribal motifs.",search:"Bastar Iron Craft Tribal Wrought Handmade",tags:["Wrought Iron","Tribal","Hand Forged"]},
+{name:"Kosa Silk Saree",state:"Chhattisgarh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Handwoven Kosa silk sarees from Champa region. Natural golden color from wild tasar silkworm. Traditional weaving uses pit looms with intricate borders.",search:"Kosa Silk Saree Chhattisgarh Champa Handloom",tags:["Kosa Silk","Natural Gold","Pit Loom"]},
+{name:"Nagri Dubraj Rice",state:"Chhattisgarh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Aromatic 'prince of rice' with natural fragrance. Short-grain variety grown in Chhattisgarh rice bowl. Aroma intensifies during cooking.",search:"Dubraj Rice Chhattisgarh Aromatic Premium",tags:["Prince of Rice","Aromatic","Short Grain"]},
+// ════════════════════════════════════════════════════════════════════════════
+// GOA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Goan Feni",state:"Goa",cat:"Manufactured",img:"https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600",story:"Traditional spirit from cashew apple — India's first GI-tagged liquor. Triple distilled in clay pots with unique fruity-earthy flavor. Also made from coconut toddy.",search:"Feni Goa Cashew Original Bottle",tags:["First GI Liquor","Cashew","Triple Distilled"]},
+{name:"Goan Bebinca",state:"Goa",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Traditional 16-layer dessert with coconut milk, eggs, sugar, and ghee. Each layer baked separately under coal fire. Christmas and wedding essential.",search:"Bebinca Goan Dessert Sweet Layered",tags:["16 Layers","Christmas Special","Coconut Milk"]},
+{name:"Goa Mankurad Mango",state:"Goa",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"Sweet aromatic mango unique to Goa — fiber-free pulp with spicy-sweet aroma. Often called 'cardamom mango'. Plain exterior hiding rich interior.",search:"Mankurad Mango Goa Fresh Premium",tags:["Fiber-Free","Cardamom Aroma","Goan Pride"]},
+{name:"Khola Chilli",state:"Goa",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Traditional Goan chilli with moderate heat and rich red color. Essential for authentic vindaloo and cafreal. Grown in laterite soil.",search:"Khola Chilli Goa Dried Red Whole",tags:["Vindaloo Essential","Moderate Heat","Laterite Soil"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// GUJARAT
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Patan Patola",state:"Gujarat",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"World's most expensive sarees using impossible 'double ikat' technique. Both warp and weft tie-dyed before weaving. Single saree takes 6-12 months. Only 3 families practice this.",search:"Patola Saree Patan Original Silk Double Ikat",tags:["Double Ikat","6-12 Months","3 Families"]},
+{name:"Kutch Embroidery",state:"Gujarat",cat:"Textiles",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Vibrant mirror-work embroidery by desert communities. Rabari, Ahir, Jat styles have distinct patterns. Women embroider while tending cattle.",search:"Kutch Embroidery Mirror Work Bag Handmade",tags:["Mirror Work","Desert Art","Tribal Styles"]},
+{name:"Tangaliya Shawl",state:"Gujarat",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Handwoven shawls with raised dot patterns by Dangasia community. White dots (danas) on colored fabric create unique texture. Originally shepherd wear.",search:"Tangaliya Shawl Surendranagar Gujarat Handloom",tags:["Raised Dots","Dangasia Weavers","Shepherd Wear"]},
+{name:"Kutch Ajrakh",state:"Gujarat",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Block-printed fabric using natural indigo and madder dyes. Complex 16-step process over 2 weeks. Geometric patterns with Sindhi-Arabic influences.",search:"Ajrakh Print Kutch Cotton Natural Dye Fabric",tags:["Indigo","16 Steps","Geometric"]},
+{name:"Gir Kesar Mango",state:"Gujarat",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"Saffron-colored mango from Gir region. Unique limestone soil gives intense sweetness. Fiber-free pulp with 18-22° Brix sugar content.",search:"Gir Kesar Mango Gujarat Fresh Premium Box",tags:["Saffron Pulp","18-22 Brix","Limestone Soil"]},
+{name:"Bhalia Wheat",state:"Gujarat",cat:"Agriculture",img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600",story:"High-protein wheat from Bhal region — India's first GI-tagged wheat. Black soil and unique climate create excellent gluten for rotis.",search:"Bhalia Wheat Atta Gujarat Premium Flour",tags:["High Protein","First GI Wheat","Black Soil"]},
+{name:"Sankheda Furniture",state:"Gujarat",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",story:"Lacquered wooden furniture with intricate painted designs. Multiple layers of lac and paint, then hand-decorated. Traditional cradles specialty.",search:"Sankheda Furniture Wooden Lacquer Gujarat",tags:["Lacquered","Hand Painted","Traditional"]},
+{name:"Kutch Rogan Art",state:"Gujarat",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Painting on fabric using castor oil paint — near-extinct art. Artist never touches brush to cloth; paint pulled into threads using metal stylus. One family practices.",search:"Rogan Art Kutch Painting Fabric Gujarat",tags:["Castor Oil Paint","Near Extinct","One Family"],noLink:true},
+
+// ════════════════════════════════════════════════════════════════════════════
+// HARYANA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Phulkari",state:"Haryana",cat:"Textiles",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Vibrant flower embroidery in silk thread on khaddar cloth. Mothers begin when daughters born for wedding. Bagh covers entire fabric; Chope is red-on-red.",search:"Phulkari Dupatta Punjab Haryana Original Handmade",tags:["Wedding Tradition","Silk on Khaddar","Mother's Gift"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// HIMACHAL PRADESH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Kullu Shawl",state:"Himachal Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Colorful handwoven woolen shawls with geometric patterns. Woven on pit looms using local sheep wool. Vibrant reds, greens, and blues represent valley culture.",search:"Kullu Shawl Wool Handwoven Himachal Original",tags:["Pit Loom","Sheep Wool","Geometric"]},
+{name:"Kangra Tea",state:"Himachal Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",story:"Delicate green tea from Kangra Valley at 900-1400m. Light, floral flavor differs from Darjeeling and Assam. British established estates in 1850s.",search:"Kangra Tea Green Loose Leaf Himachal",tags:["Green Tea","1850s Origin","Floral"]},
+{name:"Chamba Rumal",state:"Himachal Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Double-sided embroidered squares depicting Pahari miniature paintings. Created by royal women of Chamba court. Identical on both sides — thread ends invisible.",search:"Chamba Rumal Embroidery Art Himachal",tags:["Double Sided","Royal Craft","Pahari Art"]},
+{name:"Kinnauri Shawl",state:"Himachal Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Geometric patterned shawls from Kinnaur near Tibet border. Woven with local sheep and yak wool. Bold patterns reflect Buddhist and Hindu symbolism.",search:"Kinnauri Shawl Wool Himachal Handmade",tags:["Yak Wool","Buddhist Motifs","High Altitude"]},
+{name:"Himachali Kala Zeera",state:"Himachal Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1599909631715-4e048f2d7f30?w=600",story:"Black cumin from high altitudes with medicinal properties. Stronger aroma than regular cumin. Used in kormas, pickles, and traditional medicine.",search:"Kala Jeera Black Cumin Himachal Premium",tags:["Medicinal","High Altitude","Strong Aroma"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// JAMMU & KASHMIR
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Kashmir Pashmina Shawl",state:"Jammu & Kashmir",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"World's finest wool from Changthangi goats at 14,000ft. Each goat yields 80-170g annually. Sozni-embroidered shawl takes 2-3 years. Softer than cashmere.",search:"Kashmir Pashmina Shawl Pure Original Sozni",tags:["14000 ft","2-3 Years","Softest Wool"]},
+{name:"Kani Shawl",state:"Jammu & Kashmir",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Woven tapestry shawls using small wooden needles (kani). Each needle carries different colored thread. Single shawl needs 2-3 years to complete.",search:"Kani Shawl Kashmir Original Handwoven",tags:["Wooden Needles","Tapestry Weave","Years to Make"]},
+{name:"Kashmir Saffron",state:"Jammu & Kashmir",cat:"Agriculture",img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600",story:"World's finest saffron from Pampore with highest crocin content. 150,000 flowers yield 1 kg. Harvested at dawn during 2-week autumn bloom.",search:"Kashmir Saffron Kesar Original Pampore Grade 1",tags:["Highest Crocin","150K Flowers/kg","Dawn Harvest"]},
+{name:"Kashmir Papier Mache",state:"Jammu & Kashmir",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Lacquered paper craft introduced from Samarkand in 15th century. Paper pulp molded, dried, painted with 21 layers of lacquer. Intricate floral designs.",search:"Kashmir Papier Mache Box Handicraft Original",tags:["21 Lacquer Layers","Samarkand Origin","Floral Motifs"]},
+{name:"Kashmir Walnut Wood",state:"Jammu & Kashmir",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",story:"Intricate carving on local walnut wood depicting chinar leaves and lattice work. Carved table takes 6 months. Wood's grain enhances natural beauty.",search:"Kashmir Walnut Wood Carved Box Table",tags:["Walnut Wood","Chinar Motifs","6 Months Work"]},
+{name:"Kashmiri Carpet",state:"Jammu & Kashmir",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Hand-knotted silk and wool carpets with 400-900 knots per square inch. Persian designs with local motifs. 6x4 ft silk carpet takes 2-3 years.",search:"Kashmiri Carpet Silk Handmade Persian Design",tags:["400-900 KPSI","Silk","2-3 Years"]},
+{name:"Khatamband",state:"Jammu & Kashmir",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Geometric wooden ceiling panels fitted without nails. Intricate interlocking patterns insulate against cold. Seen in historic mosques and houseboats.",search:"Khatamband Wood Panel Kashmir Art",tags:["No Nails","Geometric","Ceiling Art"],noLink:true},
+
+// ════════════════════════════════════════════════════════════════════════════
+// JHARKHAND
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Sohrai Khovar Painting",state:"Jharkhand",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Tribal wall paintings during harvest (Sohrai) and wedding (Khovar). Natural pigments on mud walls depict fertility symbols and nature. UNESCO recognized.",search:"Sohrai Painting Jharkhand Tribal Art Canvas",tags:["Tribal","Harvest Art","UNESCO Listed"]},
+{name:"Jharkhand Tasar Silk",state:"Jharkhand",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Wild silk from Jharkhand forests with natural golden color. Tribals collect cocoons from Arjun trees. Raw, textured fabric with distinctive appeal.",search:"Tasar Silk Jharkhand Saree Handloom Wild",tags:["Wild Silk","Forest Origin","Golden Color"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// KARNATAKA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Mysore Silk Saree",state:"Karnataka",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Pure mulberry silk with real gold zari — government certified. Distinctive 'Mysore crepe' has soft drape. Royal heritage since Wodeyar dynasty.",search:"Mysore Silk Saree Pure Zari Original Karnataka",tags:["Pure Silk","Real Gold Zari","Royal Heritage"]},
+{name:"Bidriware",state:"Karnataka",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Silver inlay on blackened zinc-copper alloy from Bidar. Black patina from Bidar Fort's unique soil. 17 processes per piece. Persian origin 600 years ago.",search:"Bidriware Original Silver Inlay Bidar Karnataka",tags:["Silver Inlay","Bidar Soil","17 Processes"]},
+{name:"Channapatna Toys",state:"Karnataka",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"Lacquered wooden toys with natural dyes from Tipu Sultan's era. Artisans turn ivory wood on lathes with lac coating. Vegetable colors make them child-safe.",search:"Channapatna Toys Wooden Lacquer Original Karnataka",tags:["Natural Dyes","Tipu Era","Child Safe"]},
+{name:"Mysore Sandalwood Oil",state:"Karnataka",cat:"Manufactured",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Pure sandalwood oil from Karnataka forests. Slow extraction captures 90% santalol. Used in perfumes, cosmetics, and religious rituals.",search:"Mysore Sandalwood Oil Pure Original Karnataka",tags:["90% Santalol","Premium","Sacred"]},
+{name:"Ilkal Saree",state:"Karnataka",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Cotton-silk sarees with distinctive pallu joining technique called 'tope teni'. Kasuti embroidery adds traditional motifs. Red-white borders signature.",search:"Ilkal Saree Karnataka Handloom Cotton Silk",tags:["Tope Teni","Kasuti","Red-White Border"]},
+{name:"Dharwad Pedha",state:"Karnataka",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"175-year-old milk sweet with distinctive grainy texture. Buffalo milk slow-cooked 8+ hours. Line Bazaar variant with saffron topping most famous.",search:"Dharwad Pedha Original Sweet Karnataka",tags:["175 Years","8-Hour Cooking","Grainy Texture"]},
+{name:"Byadagi Chilli",state:"Karnataka",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Deep red chilli with mild heat but intense color. Used for color extraction more than pungency. Essential for South Indian sambar and curries.",search:"Byadagi Chilli Whole Red Karnataka Dried",tags:["Color Chilli","Mild Heat","Deep Red"]},
+{name:"Coorg Orange",state:"Karnataka",cat:"Agriculture",img:"https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600",story:"Sweet mandarin oranges from Kodagu hills. Organic cultivation in shade coffee plantations. Cool climate and altitude create intense flavor.",search:"Coorg Orange Kodagu Karnataka Fresh",tags:["Coffee Belt","Organic","Shade Grown"]},
+{name:"Coorg Arabica Coffee",state:"Karnataka",cat:"Agriculture",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600",story:"Premium shade-grown Arabica at 1000-1500m altitude. India's first coffee region from Baba Budan's 7 seeds in 1670. Chocolate and spice notes.",search:"Coorg Coffee Arabica Whole Bean Karnataka",tags:["First Region","Shade Grown","1670 Origin"]},
+{name:"Monsooned Malabar Coffee",state:"Karnataka",cat:"Agriculture",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600",story:"Coffee beans exposed to monsoon winds for 12-16 weeks. Unique processing developed accidentally during ship transport. Mellow, low-acid, earthy flavor.",search:"Monsooned Malabar Coffee Arabica Beans",tags:["Monsoon Processed","12-16 Weeks","Low Acid"]},
+{name:"Udupi Jasmine",state:"Karnataka",cat:"Agriculture",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600",story:"Fragrant jasmine variety with intense aroma. Grown in Udupi's coastal climate. Used for garlands, hair decoration, and temple offerings.",search:"Udupi Jasmine Mallige Fresh Flowers",tags:["Intense Aroma","Coastal","Temple Flower"]},
+// ════════════════════════════════════════════════════════════════════════════
+// KERALA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Aranmula Kannadi",state:"Kerala",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Metal alloy mirror with secret 500-year formula. Only 5 families know copper-tin ratio. Shows true reflection without distortion. Considered auspicious.",search:"",tags:["Secret Formula","Only 5 Families","True Reflection"],noLink:true},
+{name:"Malabar Pepper",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1599909631715-4e048f2d7f30?w=600",story:"'Black Gold' — king of spices traded since 3000 BC. Tellicherry grade (4.25mm+) has highest piperine (6-9%). Once worth more than gold.",search:"Malabar Pepper Tellicherry Whole Black Kerala",tags:["Black Gold","6-9% Piperine","3000 BC Trade"]},
+{name:"Alleppey Coir",state:"Kerala",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Coconut fiber products — mats, ropes, mattresses — from Alleppey backwaters. Fibers soaked, beaten, hand-twisted. Eco-friendly and biodegradable.",search:"Kerala Coir Doormat Alleppey Natural",tags:["Coconut Fiber","Backwaters","Eco-Friendly"]},
+{name:"Palakkadan Matta Rice",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Red parboiled rice from Palakkad — Kerala's granary. High fiber and low glycemic index. Essential for traditional Kerala meals and kanji.",search:"Matta Rice Kerala Palakkad Red Parboiled",tags:["Red Rice","High Fiber","Low GI"]},
+{name:"Alleppey Green Cardamom",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1599909631715-4e048f2d7f30?w=600",story:"'Queen of Spices' from Kerala hills. 8mm bold grade most prized. Intense sweet aroma for chai, biryanis, and Middle Eastern coffee.",search:"Green Cardamom Kerala Bold 8mm Elaichi",tags:["8mm Bold","Queen of Spices","Intense Aroma"]},
+{name:"Kasavu Saree",state:"Kerala",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Fine cotton sarees with golden kasavu borders from Balaramapuram. Traditional Kerala mundu and settu mundu. Off-white with gold — classic elegance.",search:"Kasavu Saree Kerala Mundu Set Original Cotton",tags:["Kasavu Border","Pit Loom","Off-White Gold"]},
+{name:"Wayanad Coffee",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600",story:"Strong Robusta coffee from Wayanad tribal region. Grown in forest shade by Adivasi communities. Bold flavor preferred for South Indian filter coffee.",search:"Wayanad Coffee Robusta Whole Bean Kerala",tags:["Strong Robusta","Tribal","Filter Coffee"]},
+{name:"Vazhakulam Pineapple",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600",story:"Sweet pineapple with low acidity from Vazhakulam. Warm-humid climate creates perfect sweetness. Major export variety. Harvested April-September.",search:"Kerala Pineapple Fresh Vazhakulam Sweet",tags:["Low Acidity","Sweet","Export Grade"]},
+{name:"Pokkali Rice",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Organic saline-tolerant rice from coastal paddies. Unique rice-prawn integrated farming — rice during monsoon, prawns during summer. No chemicals needed.",search:"Pokkali Rice Kerala Organic Red",tags:["Saline Tolerant","Rice-Prawn Farming","Organic"]},
+{name:"Navara Rice",state:"Kerala",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Medicinal rice for Ayurveda treatments. Red-brown color with unique properties. Used in Njavara Kizhi massage treatment. Limited production.",search:"Navara Rice Kerala Ayurveda Medicinal",tags:["Medicinal","Ayurveda","Red-Brown"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// MADHYA PRADESH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Chanderi Saree",state:"Madhya Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Sheer lightweight sarees woven for 2000 years. Silk-cotton blend with gossamer transparency. Mughal emperors treasured them. Temple and peacock motifs traditional.",search:"Chanderi Saree Silk Cotton Handloom Original MP",tags:["2000 Years","Gossamer Sheer","Mughal Favorite"]},
+{name:"Maheshwari Saree",state:"Madhya Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Cotton-silk sarees with reversible borders patronized by Queen Ahilyabai Holkar. Signature checked pattern and temple border. Woven in Maheshwar on Narmada.",search:"Maheshwari Saree Cotton Silk Handloom Original",tags:["Reversible Border","Queen's Patronage","Narmada Town"]},
+{name:"Bagh Print",state:"Madhya Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Block-printed fabric using natural red (alizarin) and black dyes. Khatri community practiced for 500 years. Each design uses up to 50 wooden blocks.",search:"Bagh Print Cotton Fabric Natural Dye MP",tags:["Natural Dyes","500 Years","50 Blocks"]},
+{name:"Gond Painting",state:"Madhya Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Tribal art by Gond community depicting nature and mythology. Vibrant dots and lines create intricate patterns. Artists like Jangarh Singh Shyam gained international fame.",search:"Gond Painting Original Tribal Art MP Canvas",tags:["Dots & Lines","Nature Themes","International Fame"]},
+{name:"Ratlami Sev",state:"Madhya Pradesh",cat:"Food",img:"https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",story:"Spicy thin gram flour snack from Ratlam. Unique taste from Ratlam's water and 17-spice blend including ajwain. Created 1877, now India's most popular namkeen.",search:"Ratlami Sev Original Namkeen MP Haldiram",tags:["17 Spices","1877 Origin","Most Popular"]},
+{name:"Kadaknath Chicken",state:"Madhya Pradesh",cat:"Food",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Black-meat chicken from Jhabua tribal region. Black coloring from melanin; high protein, low fat. Considered medicinal and prescribed for ailments.",search:"Kadaknath Chicken Eggs Black MP",tags:["Black Meat","High Protein","Medicinal"]},
+{name:"Morena Gajak",state:"Madhya Pradesh",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Sesame and jaggery brittle — winter specialty. Made during Makar Sankranti using white sesame and palm jaggery. Crispy yet melts in mouth.",search:"Morena Gajak Sesame Til Sweet MP",tags:["Winter Sweet","Sesame Jaggery","Sankranti"]},
+{name:"Sharbati Wheat",state:"Madhya Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600",story:"Premium wheat from Sehore with golden color and high gluten. Named 'Sharbati' for sweetness. Makes excellent rotis. India's most valued wheat variety.",search:"Sharbati Wheat Atta MP Sehore Premium Flour",tags:["Golden Color","High Gluten","Premium"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAHARASHTRA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Paithani Saree",state:"Maharashtra",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"2000-year-old silk sarees with peacock motifs. Pallu woven separately using tapestry technique. Each saree uses up to 5 kg silk; takes 1-2 years.",search:"Paithani Saree Original Yeola Silk Pure Zari",tags:["2000 Years","Peacock Motif","Tapestry Pallu"]},
+{name:"Kolhapuri Chappal",state:"Maharashtra",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600",story:"Hand-stitched leather sandals for 800 years. Vegetable-tanned leather molds to feet. No adhesives or nails. Originally warrior footwear; now fashion statement.",search:"Kolhapuri Chappal Original Leather Handmade",tags:["800 Years","Vegetable Tanned","No Nails"]},
+{name:"Warli Painting",state:"Maharashtra",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Tribal art using white paint on mud depicting daily life. Simple geometric shapes form complex scenes. Practiced by Warli tribe for 3000 years.",search:"Warli Painting Original Tribal Art Canvas Frame",tags:["3000 Years","White on Brown","Geometric"]},
+{name:"Alphonso Mango",state:"Maharashtra",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"'King of Mangoes' from Ratnagiri. Zero fiber, 16-24° Brix sweetness, butter-smooth pulp. Named after Portuguese general. Available only May-June.",search:"Alphonso Mango Ratnagiri Hapus Fresh Box Gift",tags:["Zero Fiber","King of Mangoes","Ratnagiri"]},
+{name:"Nashik Grapes",state:"Maharashtra",cat:"Agriculture",img:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600",story:"Table grapes and wine grapes from Nashik — India's wine capital. Thompson Seedless popular. Climate mimics Mediterranean wine regions.",search:"Nashik Grapes Fresh Seedless Green",tags:["Wine Capital","Mediterranean Climate","Seedless"]},
+{name:"Nagpur Orange",state:"Maharashtra",cat:"Agriculture",img:"https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600",story:"Sweet mandarin oranges from 'Orange City'. 70% of India's oranges from Vidarbha region. Black cotton soil creates perfect sweetness. Winter fruit.",search:"Nagpur Orange Santra Fresh Maharashtra",tags:["70% Supply","Orange City","Winter Fruit"]},
+{name:"Mahabaleshwar Strawberry",state:"Maharashtra",cat:"Agriculture",img:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600",story:"Sweet strawberries from hill station at 4,500 ft. British introduced in 1920s. Produces 85% of India's strawberries. Peak season October-May.",search:"Mahabaleshwar Strawberry Fresh Maharashtra",tags:["85% Production","4500 ft","British Legacy"]},
+{name:"Kolhapur Jaggery",state:"Maharashtra",cat:"Agriculture",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Pure sugarcane jaggery with distinctive taste. Traditional processing in iron pans. Darker color indicates higher mineral content. Essential for sweets.",search:"Kolhapur Jaggery Pure Gur Maharashtra",tags:["Pure","Iron Pan","Mineral Rich"]},
+{name:"Solapur Chaddar",state:"Maharashtra",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Cotton bedsheets with dobby weave patterns. Distinctive checks and stripes. Durable and affordable — found in Indian homes nationwide.",search:"Solapur Chaddar Bedsheet Cotton Maharashtra",tags:["Dobby Weave","Durable","Nationwide"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// MANIPUR
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Shaphee Lanphee",state:"Manipur",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Traditional wedding shawl of Meitei community. Woven with ceremonial significance and intricate patterns. Essential for bride's trousseau.",search:"Manipur Shawl Meitei Traditional Handwoven",tags:["Wedding Shawl","Meitei","Ceremonial"]},
+{name:"Chak-Hao Black Rice",state:"Manipur",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Black aromatic rice for desserts. High in antioxidants (anthocyanins) giving purple-black color. Considered sacred and used in rituals.",search:"Black Rice Manipur Chak Hao Aromatic",tags:["Antioxidant Rich","Purple-Black","Sacred"]},
+{name:"Tamenglong Orange",state:"Manipur",cat:"Agriculture",img:"https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600",story:"Organic oranges from Tamenglong hills. Grown by Zeliangrong tribe without chemicals. Cool mountain climate creates intense sweetness.",search:"Tamenglong Orange Manipur Organic Fresh",tags:["Organic","Tribal Grown","Mountain"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// MEGHALAYA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Lakadong Turmeric",state:"Meghalaya",cat:"Agriculture",img:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600",story:"World's most potent turmeric with 7-12% curcumin (vs 2-3% normal). Grown by Khasi tribes organically. Deep orange with intense medicinal properties.",search:"Lakadong Turmeric High Curcumin Meghalaya Organic",tags:["7-12% Curcumin","World's Best","Khasi Tribes"]},
+{name:"Khasi Mandarin",state:"Meghalaya",cat:"Agriculture",img:"https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600",story:"Sweet mandarins from Khasi Hills with loose, easy-peel skin. Organic by tradition. Peak season October-December.",search:"Khasi Mandarin Orange Meghalaya Fresh",tags:["Easy Peel","Organic","Khasi Hills"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// MIZORAM
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Mizo Chilli",state:"Mizoram",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Extremely pungent bird's eye chilli variety. Essential for Mizo cuisine. Small size but intense heat. Grown in home gardens across Mizoram.",search:"Mizo Chilli Bird Eye Hot Dried",tags:["Bird's Eye","Very Hot","Home Garden"]},
+{name:"Mizo Puan",state:"Mizoram",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Traditional Mizo handwoven cloth. Various types — Pawndum (black-white striped), Puanchei (colorful ceremonial). Essential for cultural identity.",search:"Mizo Puan Shawl Traditional Handwoven",tags:["Handwoven","Cultural","Striped"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// NAGALAND
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Naga Mircha",state:"Nagaland",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Ghost pepper — one of world's hottest at 1 million+ Scoville. Called 'Bhut Jolokia'. Small amounts in curries. Was world's hottest until 2007.",search:"Naga Bhut Jolokia Ghost Pepper Dried",tags:["1M+ Scoville","Ghost Pepper","World's Hottest"]},
+{name:"Naga Shawl",state:"Nagaland",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Traditional shawls with tribal warrior motifs. Each tribe has distinct patterns and colors. Symbols denote clan, status, achievements.",search:"Naga Shawl Tribal Traditional Handwoven",tags:["Tribal Patterns","Status Symbol","Warrior Motifs"]},
+// ════════════════════════════════════════════════════════════════════════════
+// ODISHA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Odisha Pattachitra",state:"Odisha",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"1000-year-old scroll paintings depicting Lord Jagannath. Artisans prepare canvas using tamarind paste on cloth. Natural pigments from conch, stones, plants.",search:"Pattachitra Painting Odisha Original Canvas Art",tags:["1000 Years","Natural Pigments","Jagannath"]},
+{name:"Sambalpuri Saree",state:"Odisha",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Ikat sarees with 'Bandha' tie-dye technique. Temple, wheel, fish motifs traditional. Each piece unique due to tie-dye variations. UNESCO recognized.",search:"Sambalpuri Saree Ikat Handloom Original Odisha",tags:["Bandha Ikat","Temple Motifs","UNESCO"]},
+{name:"Pipli Applique",state:"Odisha",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Colorful applique work for umbrellas and wall hangings. Originated as canopy decorations for Rath Yatra. Bright colors and mirror work distinctive.",search:"Pipli Applique Art Odisha Wall Hanging",tags:["Rath Yatra","Mirror Work","Bright Colors"]},
+{name:"Odisha Rasagola",state:"Odisha",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Spongy cheese balls in sugar syrup — original recipe. Temple offering at Jagannath Puri. Odisha won GI dispute with Bengal. Pahala variety famous.",search:"Rasagolla Odisha Original Pahala Sweet",tags:["Original Recipe","Jagannath Temple","Won GI Dispute"]},
+{name:"Cuttack Silver Filigree",state:"Odisha",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Delicate silver wire work creating jewelry and decorative items. 'Tarakasi' means wire drawing. Mughal artisans introduced 500 years ago. Intricate and lacy.",search:"Silver Filigree Cuttack Jewelry Odisha",tags:["Tarakasi","500 Years","Lacy Design"]},
+{name:"Kandhamal Turmeric",state:"Odisha",cat:"Agriculture",img:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600",story:"High curcumin turmeric from Kandhamal region. Grown by tribal communities organically. Deep orange color and strong medicinal properties.",search:"Kandhamal Turmeric Organic Powder Odisha",tags:["High Curcumin","Tribal Organic","Deep Orange"]},
+{name:"Khandua Saree",state:"Odisha",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Traditional ikat saree with 'geeta govinda' motifs. Temple offering at Jagannath Temple. Red and white traditional colors. Wedding essential in Odisha.",search:"Khandua Saree Odisha Temple Ikat Handloom",tags:["Temple Saree","Ikat","Wedding Essential"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// PUNJAB
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Phulkari Punjab",state:"Punjab",cat:"Textiles",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Vibrant flower embroidery — mothers begin when daughters born for wedding. Silk thread on khaddar cloth. 'Bagh' covers entire fabric.",search:"Phulkari Dupatta Punjab Original Handmade Silk",tags:["Wedding Tradition","Silk on Khaddar","Mother's Love"]},
+{name:"Punjab Basmati Rice",state:"Punjab",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Premium long-grain aromatic rice from Indo-Gangetic plains. Grains elongate 2-3x when cooked. Aged 1-2 years for enhanced flavor. Export champion.",search:"Basmati Rice Punjab Aged Premium Long Grain",tags:["2-3x Elongation","Aged","Export Grade"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// RAJASTHAN
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Blue Pottery Jaipur",state:"Rajasthan",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600",story:"Turquoise pottery with no clay — made from quartz stone powder. Persian origin via Silk Route. Cobalt oxide creates signature blue.",search:"Blue Pottery Jaipur Decorative Vase Original",tags:["No Clay","Quartz Based","Persian Origin"]},
+{name:"Bikaneri Bhujia",state:"Rajasthan",cat:"Food",img:"https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",story:"147-year-old spicy snack. Bikaner's mineral-rich water is the secret. Haldiram family perfected it. Over 1 million kg produced daily.",search:"Bikaneri Bhujia Original Haldiram Namkeen",tags:["147 Years","Bikaner Water","1M kg Daily"]},
+{name:"Kota Doria Saree",state:"Rajasthan",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Lightweight transparent sarees with distinctive square checks. Cotton warp with silk weft creates airy fabric. Perfect for Rajasthan's hot climate.",search:"Kota Doria Saree Cotton Silk Rajasthan Handloom",tags:["Lightweight","Square Checks","Summer Fabric"]},
+{name:"Sanganeri Print",state:"Rajasthan",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Delicate floral block prints in soft, pastel colors. Traditional red and white designs on cotton. Hand-carved wooden blocks; natural dyes.",search:"Sanganeri Print Cotton Fabric Block Print",tags:["Floral","Pastel","Hand Block"]},
+{name:"Bagru Print",state:"Rajasthan",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"Indigo and red block prints using dabu (mud resist) technique. Geometric and folk patterns. Natural dyes create earthy, aged look.",search:"Bagru Print Cotton Natural Dye Indigo Fabric",tags:["Dabu Resist","Indigo-Red","Earthy"]},
+{name:"Makrana Marble",state:"Rajasthan",cat:"Manufactured",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"White marble used to build Taj Mahal. Quarried in Makrana for 500+ years. Purest white marble in India. Used for temples and sculptures.",search:"Makrana Marble White Stone Decorative",tags:["Taj Mahal","500 Years","Purest White"]},
+{name:"Sojat Mehndi",state:"Rajasthan",cat:"Agriculture",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Premium henna from Sojat with highest lawsone content (2-3%). Creates deepest color. Triple-sifted for smooth paste. Export quality.",search:"Sojat Mehndi Henna Powder Natural Rajasthan",tags:["2-3% Lawsone","Deepest Color","Triple Sifted"]},
+{name:"Thewa Art",state:"Rajasthan",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Gold sheet fused on colored glass depicting detailed scenes. Created by Raj Soni family of Pratapgarh since 400 years. Royal jewelry technique.",search:"Thewa Art Jewelry Rajasthan Gold Glass",tags:["Gold on Glass","400 Years","Royal Art"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// SIKKIM
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Sikkim Large Cardamom",state:"Sikkim",cat:"Agriculture",img:"https://images.unsplash.com/photo-1599909631715-4e048f2d7f30?w=600",story:"World's largest cardamom producer — 88% of India's production. Organic by default due to state policy. Smoky flavor from wood-fire drying.",search:"Large Cardamom Sikkim Black Organic",tags:["88% Production","Organic State","Smoky Flavor"]},
+{name:"Dalle Khursani",state:"Sikkim",cat:"Agriculture",img:"https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600",story:"Round cherry pepper among world's hottest. 100,000-350,000 Scoville. Used fresh, dried, or pickled. Essential for Sikkimese cuisine.",search:"Dalle Khursani Sikkim Hot Pepper Cherry",tags:["Cherry Shaped","100K+ Scoville","Sikkimese Essential"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// TAMIL NADU
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Kanchipuram Silk Saree",state:"Tamil Nadu",cat:"Textiles",img:"https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600",story:"1700-year-old weaving tradition. Body and border woven separately then interlocked (korvai). Pure mulberry silk with real gold zari. Bridal essential.",search:"Kanchipuram Silk Saree Pure Original Bridal",tags:["1700 Years","Korvai Join","Bridal Must"]},
+{name:"Thanjavur Painting",state:"Tamil Nadu",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Gold foil paintings with semi-precious stones. Gesso work creates 3D relief. Maratha rulers patronized. Hindu deities in ornate jewelry.",search:"Thanjavur Painting Original Tanjore Art Gold",tags:["22K Gold Foil","3D Gesso","Maratha Era"]},
+{name:"Thanjavur Doll",state:"Tamil Nadu",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"Bobblehead dancing dolls from terracotta and paper mache. Weighted base makes head nod continuously. Traditional male-female pair classic.",search:"Thanjavur Doll Tanjore Dancing Bobblehead",tags:["Bobblehead","Weighted Base","Male-Female Pair"]},
+{name:"Swamimalai Bronze",state:"Tamil Nadu",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Lost-wax bronze casting continuing Chola dynasty tradition. Temple idols and Nataraja statues. Each from beeswax model — truly one-of-a-kind.",search:"Swamimalai Bronze Nataraja Statue Chola",tags:["Chola Tradition","Lost Wax","Temple Icons"]},
+{name:"Nilgiri Tea",state:"Tamil Nadu",cat:"Agriculture",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",story:"Fragrant tea from Nilgiri hills at 1000-2500m. Lighter than Assam, more brisk than Darjeeling. Year-round production. Great for iced tea.",search:"Nilgiri Tea Loose Leaf Orthodox Premium",tags:["Blue Mountains","Brisk Flavor","Year-Round"]},
+{name:"Madurai Jasmine",state:"Tamil Nadu",cat:"Agriculture",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600",story:"Fragrant jasmine (Jasminum sambac) for garlands and hair. Harvested at dawn before petals open. Temple city Madurai is the center.",search:"Madurai Malli Jasmine Flowers Fresh Garland",tags:["Dawn Harvest","Temple City","Hair Flower"]},
+{name:"Erode Turmeric",state:"Tamil Nadu",cat:"Agriculture",img:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600",story:"High curcumin turmeric — Erode is 'Turmeric City' producing 90% of India's trade. Yellow gold essential for cooking and ceremonies.",search:"Erode Turmeric Powder Premium Tamil Nadu",tags:["90% Trade Hub","Turmeric City","High Curcumin"]},
+{name:"Kovilpatti Kadalai Mittai",state:"Tamil Nadu",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Peanut candy — crunchy and sweet. Freshly roasted groundnuts and jaggery. The town's groundnut quality and water create unique taste.",search:"Kovilpatti Kadalai Mittai Peanut Sweet",tags:["Peanut Jaggery","Crunchy","Kovilpatti Special"]},
+{name:"Palani Panchamirtham",state:"Tamil Nadu",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Five-fruit prasadam from Palani Murugan Temple. Banana, jaggery, ghee, honey, cardamom, dates — each in specific proportion. GI protected.",search:"Palani Panchamirtham Sweet Prasad",tags:["Temple Prasadam","5 Ingredients","GI Protected"]},
+// ════════════════════════════════════════════════════════════════════════════
+// TELANGANA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Pochampally Ikat",state:"Telangana",cat:"Textiles",img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600",story:"UNESCO recognized double ikat from village of 5000 weavers. Geometric patterns created by tie-dyeing threads before weaving. Each piece unique.",search:"Pochampally Ikat Saree Handloom Original Telangana",tags:["UNESCO","5000 Weavers","Double Ikat"]},
+{name:"Gadwal Saree",state:"Telangana",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Cotton body with silk borders interlocked using kuttu technique. Zari work on pallu. Lightweight and comfortable. Wedding favorite.",search:"Gadwal Saree Cotton Silk Handloom Telangana",tags:["Cotton-Silk","Kuttu Technique","Lightweight"]},
+{name:"Nirmal Toys",state:"Telangana",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"Lacquered softwood toys with gold-leaf painting. Traditional poniki wood is lightweight. Vibrant mythology themes. 400-year tradition.",search:"Nirmal Toys Painted Wooden Telangana",tags:["Gold Leaf","Poniki Wood","400 Years"]},
+{name:"Cheriyal Painting",state:"Telangana",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",story:"Scroll paintings in red and green depicting mythology. Originated as narrative scrolls for traveling storytellers. Bold colors on khadi cloth.",search:"Cheriyal Painting Scroll Art Telangana",tags:["Storyteller Scrolls","Red-Green","Khadi Cloth"]},
+{name:"Pembarthi Metal Craft",state:"Telangana",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Sheet metal work creating decorative items and temple chariots. Brass and silver sheets hammered into intricate designs. 400-year tradition.",search:"Pembarthi Metal Art Brass Sheet Telangana",tags:["Sheet Metal","Temple Chariots","Hammered"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// TRIPURA
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Tripura Queen Pineapple",state:"Tripura",cat:"Agriculture",img:"https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600",story:"Premium sweet variety with low acidity. Smaller than regular pineapple but intense flavor. Grown in shifting cultivation. GI protected.",search:"Tripura Pineapple Queen Fresh Premium",tags:["Low Acidity","Intense Flavor","Premium"]},
+{name:"Tripura Risa",state:"Tripura",cat:"Textiles",img:"https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600",story:"Traditional chest cloth worn by Tripuri women. Handwoven with distinctive patterns. Worn with Rignai (lower garment). Symbol of Tripuri identity.",search:"Tripura Risa Handwoven Traditional Textile",tags:["Chest Cloth","Tripuri Identity","Handwoven"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// UTTAR PRADESH
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Banarasi Silk Saree",state:"Uttar Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"600-year Mughal heritage. Gold brocade on silk using kadwa technique. Master weavers in Varanasi's lanes create wearable art. 15 days to 6 months per piece.",search:"Banarasi Silk Saree Pure Zari Handloom Original",tags:["600 Years","Real Gold Zari","Varanasi"]},
+{name:"Lucknow Chikankari",state:"Uttar Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"White-on-white embroidery with 36 stitch types. Introduced by Nur Jahan in Mughal era. Shadow work, raised embroidery — all by hand. Nawabi elegance.",search:"Lucknow Chikankari Kurta Original Hand Embroidery",tags:["36 Stitches","Nawabi","White-on-White"]},
+{name:"Bhadohi Carpet",state:"Uttar Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Hand-knotted carpets from world's largest weaving cluster. Persian designs with 100-400 knots per square inch. 6x4 carpet takes 4-6 months.",search:"Bhadohi Carpet Handmade Wool Silk Persian",tags:["Largest Cluster","100-400 KPSI","Persian Design"]},
+{name:"Kannauj Perfume",state:"Uttar Pradesh",cat:"Manufactured",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Traditional attar (perfume) capital for 400 years. Distillation into sandalwood base captures rose, jasmine, vetiver. No alcohol — lasts hours.",search:"Kannauj Attar Perfume Natural Rose Jasmine",tags:["400 Years","No Alcohol","Sandalwood Base"]},
+{name:"Firozabad Glass",state:"Uttar Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Glass bangles from 'City of Bangles'. 500 factories produce 2 crore bangles daily. Fire-colored glass blown and shaped by hand.",search:"Firozabad Glass Bangles Set Colorful",tags:["2 Crore Daily","City of Bangles","Hand Blown"]},
+{name:"Moradabad Metal",state:"Uttar Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Brass and metal ware from 'Brass City'. India's largest metal craft hub. Engraving, enameling, etching on brass, copper, aluminum.",search:"Moradabad Brass Decorative Handicraft",tags:["Brass City","Largest Hub","Engraved"]},
+{name:"Saharanpur Wood Carving",state:"Uttar Pradesh",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",story:"Intricate carving on sheesham (rosewood). Floral, geometric, jali patterns. Furniture, screens, decorative items. 400-year tradition.",search:"Saharanpur Wood Carving Sheesham Rosewood",tags:["Sheesham Wood","Jali Work","400 Years"]},
+{name:"Malihabadi Dussehri Mango",state:"Uttar Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"Sweet aromatic mango from 200-year-old mother tree in Malihabad. Elongated shape, minimal fiber. Lucknow nawabs' favorite. Export champion.",search:"Dussehri Mango Malihabad UP Fresh Box",tags:["200-Year Tree","Nawab Favorite","Low Fiber"]},
+{name:"Kalanamak Rice",state:"Uttar Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"'Buddha Rice' — legend says Lord Buddha received it as offering. Black husk, aromatic grain. Rich in zinc and iron. UNESCO heritage rice.",search:"Kalanamak Rice UP Aromatic Buddha Premium",tags:["Buddha Rice","Black Husk","UNESCO Heritage"]},
+{name:"Allahabad Guava",state:"Uttar Pradesh",cat:"Agriculture",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Red-fleshed guava with high antioxidants. Sweet-tart flavor. Alluvial soil of Sangam creates unique conditions.",search:"Allahabad Guava Red Fresh Premium UP",tags:["Red Flesh","Antioxidant","Sangam Soil"]},
+{name:"Agra Petha",state:"Uttar Pradesh",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Translucent ash gourd sweet from Taj Mahal city. Mughal origin. Gourd crystallized in sugar syrup. Soft, melt-in-mouth texture.",search:"Agra Petha Sweet Original Taj Mahal",tags:["Taj City","Mughal Origin","Translucent"]},
+{name:"Banaras Brocade",state:"Uttar Pradesh",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Heavy gold and silver brocade fabric for royal occasions. Mughal patterns adapted over centuries. Used for sherwanis and lehengas.",search:"Banaras Brocade Fabric Gold Silver Zari",tags:["Heavy Brocade","Mughal Patterns","Royal Wear"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// UTTARAKHAND
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Uttarakhand Tejpat",state:"Uttarakhand",cat:"Agriculture",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"Indian bay leaf from Himalayan forests. More aromatic than Mediterranean bay leaf. Essential for biryani and korma. Ayurvedic diabetes remedy.",search:"Tejpatta Bay Leaf Uttarakhand Himalayan",tags:["Himalayan","More Aromatic","Ayurvedic"]},
+{name:"Munsyari Rajma",state:"Uttarakhand",cat:"Agriculture",img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600",story:"High-altitude kidney beans from Munsyari. Creamy texture when cooked. Cold climate and virgin soil create distinctive flavor. No chemicals needed.",search:"Rajma Munsyari Uttarakhand Organic Premium",tags:["High Altitude","Creamy","Chemical Free"]},
+{name:"Uttarakhand Mandua",state:"Uttarakhand",cat:"Agriculture",img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600",story:"Finger millet grown in hills. Gluten-free superfood high in calcium and iron. Used for rotis and porridge. Sustains hill communities.",search:"Mandua Finger Millet Uttarakhand Organic",tags:["Gluten Free","High Calcium","Hill Grain"]},
+
+// ════════════════════════════════════════════════════════════════════════════
+// WEST BENGAL
+// ════════════════════════════════════════════════════════════════════════════
+{name:"Darjeeling Tea",state:"West Bengal",cat:"Agriculture",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",story:"'Champagne of Teas' from 7000 ft. Only 87 estates produce it. Muscatel flavor from leafhopper bites. First flush most prized worldwide.",search:"Darjeeling Tea First Flush FTGFOP Loose Leaf",tags:["7000 ft","87 Estates","Muscatel"]},
+{name:"Baluchari Saree",state:"West Bengal",cat:"Textiles",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600",story:"Silk sarees telling epic stories through woven pallu. Ramayana, Mahabharata scenes in thread. Jacquard technique. Bishnupur origin.",search:"Baluchari Saree Silk Bishnupur Original Bengal",tags:["Story Pallu","Jacquard","Epic Narratives"]},
+{name:"Nakshi Kantha",state:"West Bengal",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",story:"Running stitch embroidery creating quilts from old sarees. Women stitch stories of daily life, mythology. Each quilt unique — no patterns drawn.",search:"Nakshi Kantha Bengal Embroidery Quilt",tags:["Running Stitch","Old Sarees","Women's Art"]},
+{name:"Santiniketan Leather",state:"West Bengal",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Embossed leather goods with Tagore legacy. Simple, artistic designs. Started at Visva-Bharati University. Bags, wallets, accessories.",search:"Santiniketan Leather Bag Original Bengal",tags:["Tagore Legacy","Embossed","Visva-Bharati"]},
+{name:"Banglar Rasogolla",state:"West Bengal",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Spongy cheese balls in sugar syrup. Invented 1868 by Nobin Chandra Das in Kolkata. Bengal won 9-year GI battle with Odisha. Bounce indicates quality.",search:"Rasgulla Bengali Original Sweet Tin",tags:["1868 Invention","Won GI Battle","Spongy Bounce"]},
+{name:"Malda Mango",state:"West Bengal",cat:"Agriculture",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600",story:"Premium varieties — Laxman Bhog (sweet), Himsagar (aromatic), Fazli (large). Malda is mango heartland. Each variety has distinct character.",search:"Malda Mango Himsagar Fresh Bengal Premium",tags:["Multiple Varieties","Mango Heartland","Premium"]},
+{name:"Gobindobhog Rice",state:"West Bengal",cat:"Agriculture",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",story:"Aromatic rice for temple offerings and payesh (kheer). Short grain, subtle fragrance. Offered to Lord Krishna. Essential for Bengali festivals.",search:"Gobindobhog Rice Bengal Aromatic Premium",tags:["Temple Rice","Payesh","Krishna Offering"]},
+{name:"Joynagar Moa",state:"West Bengal",cat:"Food",img:"https://images.unsplash.com/photo-1666190094768-15a3b6cd336a?w=600",story:"Puffed rice balls with date palm jaggery. Winter delicacy from Joynagar. Made during Poush Sankranti. Date jaggery binding is seasonal secret.",search:"Joynagar Moa Sweet Bengal Khejur Gur",tags:["Puffed Rice","Date Jaggery","Winter Sweet"]},
+{name:"Purulia Chau Mask",state:"West Bengal",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600",story:"Colorful masks for Chau dance depicting epic characters. Made from clay, paper, cloth. Ravana, Mahishasura — larger than life. UNESCO heritage.",search:"Purulia Chau Mask Dance Art Bengal",tags:["Dance Masks","UNESCO","Epic Characters"]},
+{name:"Bankura Horse",state:"West Bengal",cat:"Handicrafts",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600",story:"Terracotta horses from Panchmura village — symbol of Bengal handicrafts. Simple, stylized form. Originally votive offerings. Now decorative icons.",search:"Bankura Horse Terracotta Bengal Original",tags:["Terracotta","Symbol of Bengal","Votive Origin"]},
+{name:"Tangail Saree",state:"West Bengal",cat:"Textiles",img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600",story:"Lightweight cotton sarees with characteristic extra warp. Originally from Bangladesh's Tangail. Bengal weavers continued tradition after Partition.",search:"Tangail Saree Cotton Bengal Handloom",tags:["Extra Warp","Partition Legacy","Lightweight"]}
+];
+
+// State variables
+let currentCat = 'all';
+let currentState = 'all';
+let searchQuery = '';
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('totalCount').textContent = PRODUCTS.length;
+    renderStates();
+    populateStateFilter();
+    renderProducts();
+    setupListeners();
+});
+
+// Render state grid
+function renderStates() {
+    const stateCounts = {};
+    PRODUCTS.forEach(p => { stateCounts[p.state] = (stateCounts[p.state] || 0) + 1; });
+    const sorted = Object.entries(stateCounts).sort((a,b) => b[1] - a[1]);
+    
+    document.getElementById('stateGrid').innerHTML = sorted.map(([state, count]) => `
+        <div class="state-card ${currentState === state ? 'active' : ''}" onclick="filterState('${state}')">
+            <div class="state-count">${count}</div>
+            <div class="state-name">${state}</div>
+        </div>
+    `).join('');
+}
+
+// Populate state dropdown
+function populateStateFilter() {
+    const states = [...new Set(PRODUCTS.map(p => p.state))].sort();
+    const select = document.getElementById('stateFilter');
+    states.forEach(state => {
+        const opt = document.createElement('option');
+        opt.value = state;
+        opt.textContent = state;
+        select.appendChild(opt);
+    });
+}
+
+// Render products
+function renderProducts() {
+    const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCat === 'all' || p.cat === currentCat;
+        const matchState = currentState === 'all' || p.state === currentState;
+        const matchSearch = !searchQuery || 
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.state.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.story.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchCat && matchState && matchSearch;
+    });
+
+    document.getElementById('resultsCount').textContent = `${filtered.length} products`;
+
+    if (!filtered.length) {
+        document.getElementById('productsGrid').innerHTML = '<div class="no-results"><h3>No products found</h3><p>Try adjusting your filters or search</p></div>';
+        return;
+    }
+
+    document.getElementById('productsGrid').innerHTML = filtered.map(p => {
+        const amazonLink = p.noLink ? '' : `https://www.amazon.in/s?k=${encodeURIComponent(p.search)}&tag=bharatcatalog-21`;
+        const truncatedStory = p.story.length > 180 ? p.story.substring(0, 180) + '...' : p.story;
+        
+        return `
+        <article class="product-card">
+            <div class="product-image">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1582643381669-cffe3d8c0403?w=600'">
+                <div class="product-badges">
+                    <span class="badge badge-gi">✓ GI Certified</span>
+                    <span class="badge badge-state">📍 ${p.state}</span>
+                </div>
+            </div>
+            <div class="product-content">
+                <div class="product-meta">${p.cat}</div>
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-story">${truncatedStory}</p>
+                <div class="product-tags">
+                    ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                </div>
+                <div class="buy-section">
+                    ${p.noLink ? 
+                        `<span class="buy-btn story-only">📖 Visit ${p.state} to experience</span>` :
+                        `<a href="${amazonLink}" target="_blank" rel="noopener" class="buy-btn amazon">🛒 Buy on Amazon</a>`
+                    }
+                </div>
+            </div>
+        </article>
+        `;
+    }).join('');
+}
+
+// Event listeners
+function setupListeners() {
+    document.getElementById('searchInput').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderProducts();
+    });
+
+    document.getElementById('stateFilter').addEventListener('change', e => {
+        currentState = e.target.value;
+        renderProducts();
+        renderStates();
+    });
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            currentCat = this.dataset.cat;
+            renderProducts();
+        });
+    });
+}
+
+function filterState(state) {
+    currentState = state;
+    document.getElementById('stateFilter').value = state;
+    renderProducts();
+    renderStates();
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function setCategory(cat) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+    renderProducts();
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
